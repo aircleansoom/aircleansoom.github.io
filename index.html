@@ -88,9 +88,12 @@
   .brand-text span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:-.01em;line-height:1.3;margin-top:2px}
   .nav{display:flex;gap:26px;margin-left:auto}
   .nav a{font-size:14.5px;font-weight:600;color:#41546B;padding:6px 0;position:relative}
+  .nav a:hover{color:var(--navy)}
   .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--sky);transform:scaleX(0);transform-origin:left;transition:transform .2s}
   .nav a:hover{color:var(--navy)}
   .nav a:hover::after{transform:scaleX(1)}
+  .nav a.nav-diag{color:var(--sky-dark);font-weight:800}
+  .nav a.nav-diag::after{transform:scaleX(1);background:linear-gradient(90deg,var(--sky),var(--mint))}
   .header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
   .nav + .header-actions{margin-left:0}
 
@@ -197,6 +200,34 @@
   .float-card .fc-ico svg{width:18px;height:18px}
   .float-card b{display:block;font-size:13px;color:var(--navy);font-weight:800;line-height:1.3}
   .float-card span{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+
+  /* ---------- diagnosis banner ---------- */
+  .diag{padding:30px 0 4px;background:#fff}
+  .diag-card{
+    display:flex;align-items:center;gap:24px;justify-content:space-between;flex-wrap:wrap;
+    background:linear-gradient(120deg,#EAF7FE 0%,#E4F6F1 100%);
+    border:1px solid #CFE8F6;border-radius:22px;padding:24px 26px;
+    box-shadow:0 14px 34px -22px rgba(15,41,66,.45);
+    position:relative;overflow:hidden;
+  }
+  .diag-card::after{
+    content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;border-radius:50%;
+    background:radial-gradient(circle,rgba(14,165,233,.16),transparent 70%);pointer-events:none;
+  }
+  .diag-tag{
+    display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.04em;
+    color:var(--mint);background:#fff;border:1px solid #C9EBE3;padding:5px 11px;border-radius:999px;margin-bottom:9px;
+  }
+  .diag-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(14,159,138,.14)}
+  .diag-copy h2{font-size:clamp(19px,2.5vw,25px);color:var(--navy);letter-spacing:-.04em}
+  .diag-copy h2 em{font-style:normal;color:var(--sky-dark);position:relative;z-index:0}
+  .diag-copy h2 em::after{
+    content:"";position:absolute;left:-2px;right:-2px;bottom:2px;height:8px;border-radius:5px;z-index:-1;
+    background:linear-gradient(90deg,rgba(14,165,233,.25),rgba(14,159,138,.25));
+  }
+  .diag-copy p{margin-top:7px;font-size:13.8px;color:#3E5468;line-height:1.65;max-width:560px}
+  .diag-copy p b{color:var(--navy);font-weight:800}
+  .diag-btn{flex-shrink:0;position:relative;z-index:1}
 
   /* ---------- trust strip ---------- */
   .trust{background:#fff;border-bottom:1px solid var(--line)}
@@ -412,15 +443,16 @@
     padding:9px 10px calc(9px + env(safe-area-inset-bottom));
     box-shadow:0 -8px 24px -18px rgba(15,41,66,.5);
   }
-  .dock-inner{display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:8px}
+  .dock-inner{display:grid;grid-template-columns:1.05fr 1fr 1.05fr 1fr;gap:7px}
   .dock-btn{
     display:flex;align-items:center;justify-content:center;gap:7px;
-    height:50px;border-radius:14px;font-size:14px;font-weight:800;letter-spacing:-.02em;
+    height:50px;border-radius:14px;font-size:13px;font-weight:800;letter-spacing:-.03em;
     color:var(--navy);background:#F1F6FB;border:1px solid var(--line);
   }
   .dock-btn svg{width:17px;height:17px}
   .dock-btn--call{background:var(--sky);color:#fff;border-color:var(--sky);box-shadow:0 8px 18px -12px rgba(14,165,233,.95)}
   .dock-btn--kakao{background:#FEE500;color:#3C1E1E;border-color:#F0D800}
+  .dock-btn--diag{background:var(--navy);color:#fff;border-color:var(--navy)}
 
   /* ---------- skip link ---------- */
 
@@ -500,11 +532,18 @@
     .area-card{padding:22px 18px;border-radius:20px}
     .contact-row{padding:13px 14px;border-radius:14px}
     .final-inner{padding-block:56px}
+    .diag{padding:20px 0 2px}
+    .diag-card{padding:18px 16px;border-radius:18px;gap:15px}
+    .diag-copy p{font-size:13.2px}
+    .diag-btn{width:100%}
     .final-cta{display:grid;grid-template-columns:1fr;gap:10px}
     .final-cta .btn{width:100%}
     .faq-list .a{padding-left:0}
     .site-footer{padding:32px 0 calc(88px + env(safe-area-inset-bottom))}
     .dock{display:block}
+    .dock-inner{gap:6px}
+    .dock-btn{font-size:12.2px;gap:5px;letter-spacing:-.04em}
+    .dock-btn svg{width:15px;height:15px}
   }
   @media (max-width:380px){
     .hero h1{font-size:27px}
@@ -541,6 +580,7 @@
       <a href="#process">작업 과정</a>
       <a href="#area">출장 지역</a>
       <a href="#faq">자주 묻는 질문</a>
+      <a class="nav-diag" href="./check.html">3초 오염도 진단</a>
     </nav>
 
     <div class="header-actions">
@@ -675,6 +715,23 @@
           <span>비교 보고서 제공 (단체건)</span>
         </span>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIAGNOSIS BANNER ================= -->
+<section class="diag" aria-labelledby="diagTitle">
+  <div class="wrap">
+    <div class="diag-card">
+      <div class="diag-copy">
+        <span class="diag-tag"><span class="dot"></span>무료 셀프 진단</span>
+        <h2 id="diagTitle">3초 오염도 진단 &amp; 예상 견적</h2>
+        <p>기기와 마지막 청소 시기, 요즘 증상만 고르면 <b>세척 시급도</b>와 <b>수도권 평균 참고 견적</b>이 바로 나옵니다. 세 단계면 충분합니다.</p>
+      </div>
+      <a class="btn btn--primary btn--lg diag-btn" href="./check.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M3 12h3M18 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="3.4"/></svg>
+        진단 시작하기
+      </a>
     </div>
   </div>
 </section>
@@ -1097,6 +1154,10 @@
     <a class="dock-btn dock-btn--kakao" href="https://open.kakao.com/o/sGYXnoxh" target="_blank" rel="noopener noreferrer" data-kakao>
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4c-4.97 0-9 3.13-9 6.99 0 2.44 1.62 4.58 4.06 5.82-.19.65-.7 2.37-.8 2.73-.12.45.16.44.34.32.14-.09 2.23-1.48 3.13-2.08.72.1 1.48.16 2.27.16 4.97 0 9-3.13 9-6.99S16.97 4 12 4z"/></svg>
       카톡 문의
+    </a>
+    <a class="dock-btn dock-btn--diag" href="./check.html" aria-label="3초 오염도 진단">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M3 12h3M18 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="3.4"/></svg>
+      3초 진단
     </a>
     <a class="dock-btn" href="https://blog.naver.com/aircleansoom" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M7.5 8.5v7M11 15.5v-7l3.5 7v-7"/></svg>
