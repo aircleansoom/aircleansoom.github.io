@@ -6,11 +6,17 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>mobile preview</title>
 <style>
-  html,body{margin:0;padding:0;background:#ffffff}
+  html,body{margin:0;padding:0;background:#ffffff;overflow:hidden}
   iframe{position:absolute;top:0;left:0;width:390px;height:844px;border:0;display:block;background:#fff}
 </style>
 </head>
 <body>
-<iframe id="f" src="/check.html" title="mobile preview"></iframe>
+<iframe id="f" src="/check.html" scrolling="no" title="mobile preview"></iframe>
+<script>
+  (function () {
+    var page = (location.hash || '').replace('#', '') || '/check.html';
+    if (page.indexOf('http') !== 0) document.getElementById('f').src = page;
+  })();
+</script>
 </body>
 </html>
