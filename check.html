@@ -863,7 +863,8 @@
       '· 증상: ' + (symNames.length ? symNames.join(', ') : '특별한 증상 없음') + '\n' +
       '· 진단: ' + g.label + ' (추정 오염 지수 ' + pct + '%)\n' +
       '· 수도권 평균 참고 견적: ' + dev.range + ' 원선\n' +
-      '· 문의: 카카오톡 https://open.kakao.com/o/sGYXnoxh / 010-7599-6012\n' +
+      '· 문의: 카카오톡 오픈채팅 https://open.kakao.com/o/sGYXnoxh\n' +
+      '· 전화: 010-7599-6012\n' +
       '※ 참고용 평균 범위이며, 정확한 견적은 기종·오염도·설치 환경에 따라 안내드립니다.';
     $('#shareBox').textContent = lastText;
     $('#shareMsg').textContent = '';
@@ -903,9 +904,10 @@
       done = document.execCommand('copy');
       document.body.removeChild(ta);
     } catch (e) { done = false; }
-    if (done) { flash('복사되었습니다. 카톡·문자에 붙여넣어 보세요.', true); return; }
-    if (selectBox()) flash('아래 요약을 길게 눌러 복사해 주세요.', false);
-    else flash('아래 요약을 길게 눌러 복사해 주세요.', false);
+    if (done) { flash('복사되었습니다. 카톡·문자에 붙여넣어 보세요.', true); return true; }
+    selectBox();
+    flash('아래 요약을 길게 눌러 복사해 주세요.', false);
+    return false;
   }
   $('#copyBtn').addEventListener('click', function () {
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
@@ -927,11 +929,10 @@
         flash('공유 창을 열었습니다.', true);
       }, function (err) {
         if (err && err.name === 'AbortError') return;
-        copyFallback();
+        if (copyFallback()) flash('공유 창을 열 수 없어 요약을 복사해 두었습니다. 카톡에 붙여넣어 주세요.', true);
       });
     } else {
-      copyFallback();
-      flash('이 브라우저는 공유하기를 지원하지 않아 요약을 복사해 두었습니다. 카톡에 붙여넣어 주세요.', false);
+      if (copyFallback()) flash('이 브라우저는 공유하기를 지원하지 않아 요약을 복사해 두었습니다. 카톡에 붙여넣어 주세요.', true);
     }
   });
 
