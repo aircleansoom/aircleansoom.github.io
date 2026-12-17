@@ -86,8 +86,8 @@
   .brand-mark img{width:100%;height:100%;object-fit:contain}
   .brand-text b{display:block;font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.2}
   .brand-text span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:-.01em;line-height:1.3;margin-top:2px}
-  .nav{display:flex;gap:26px;margin-left:auto}
-  .nav a{font-size:14.5px;font-weight:600;color:#41546B;padding:6px 0;position:relative}
+  .nav{display:flex;gap:18px;margin-left:auto}
+  .nav a{font-size:14.5px;font-weight:600;color:#41546B;padding:6px 0;position:relative;white-space:nowrap}
   .nav a:hover{color:var(--navy)}
   .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--sky);transform:scaleX(0);transform-origin:left;transition:transform .2s}
   .nav a:hover{color:var(--navy)}
@@ -463,6 +463,10 @@
   .skip:focus{left:0}
 
   /* ---------- responsive ---------- */
+  @media (max-width:1080px){
+    .nav{display:none}
+    .nav + .header-actions{margin-left:auto}
+  }
   @media (max-width:1024px){
     .nav{display:none}
     .nav + .header-actions{margin-left:auto}
@@ -580,7 +584,7 @@
       <a href="#process">작업 과정</a>
       <a href="#area">출장 지역</a>
       <a href="#faq">자주 묻는 질문</a>
-      <a class="nav-diag" href="./check.html">3초 오염도 진단</a>
+      <a class="nav-diag" href="./check.html">오염도 진단</a>
     </nav>
 
     <div class="header-actions">
