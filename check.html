@@ -525,9 +525,9 @@
           <div class="res-head-txt">
             <span class="grade-badge" id="gradeBadge">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.7 19.8l1.1-6.1L3.3 9.4l6.1-.8z"/></svg>
-              <span id="gradeLabel">진단 결과</span>
+              <span id="gradeLabel">세척 시급도</span>
             </span>
-            <h2 id="resTitle">진단 결과</h2>
+            <h2 id="resTitle">세척 시급도</h2>
             <p id="resWhen">권장 시기</p>
           </div>
         </div>
@@ -536,38 +536,38 @@
       </div>
 
       <h3 class="sec-title">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
-        안쪽은 지금 이런 상태로 보입니다
-        <button class="edit" type="button" data-goto="1">다시 진단</button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 6.5c0-2-2.2-3-5-3s-5 1-5 3 2.2 2.8 5 3.4 5 1.4 5 3.4-2.2 3.2-5 3.2-5-1.2-5-3.2"/></svg>
+        수도권 평균 참고 견적
       </h3>
-      <div class="state-card">
-        <ul class="state-list" id="stateList"></ul>
+      <div class="est-card">
+        <span class="est-tag">참고용 평균 범위</span>
+        <p class="est-device" id="estDevice">기기</p>
+        <p class="est-price"><b id="estRange">-</b><span>원선</span><span class="exact" id="estExact"></span></p>
+        <p class="est-note">
+          <b>참고용 평균 범위이며, 정확한 견적은 기종·오염도·설치 환경에 따라 카톡으로 바로 안내해 드립니다.</b>
+        </p>
+        <div class="est-cta">
+          <a class="btn btn--kakao" href="https://open.kakao.com/o/sGYXnoxh" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4c-4.97 0-9 3.13-9 6.99 0 2.44 1.62 4.58 4.06 5.82-.19.65-.7 2.37-.8 2.73-.12.45.16.44.34.32.14-.09 2.23-1.48 3.13-2.08.72.1 1.48.16 2.27.16 4.97 0 9-3.13 9-6.99S16.97 4 12 4z"/></svg>
+            카톡으로 견적 문의
+          </a>
+          <a class="btn btn--ghost" href="tel:010-7599-6012">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            전화 문의
+          </a>
+        </div>
+        <p class="est-extra">무료 방문 견적 · 세금계산서 발급 가능<br>경기 북부 전역 · 서울 전역 출장</p>
       </div>
 
       <div class="res-wide">
         <div>
           <h3 class="sec-title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 6.5c0-2-2.2-3-5-3s-5 1-5 3 2.2 2.8 5 3.4 5 1.4 5 3.4-2.2 3.2-5 3.2-5-1.2-5-3.2"/></svg>
-            수도권 평균 참고 견적
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+            안쪽은 지금 이런 상태로 보입니다
+            <button class="edit" type="button" data-goto="1">다시 진단</button>
           </h3>
-          <div class="est-card">
-            <span class="est-tag">참고용 평균 범위</span>
-            <p class="est-device" id="estDevice">기기</p>
-            <p class="est-price"><b id="estRange">-</b><span>원선</span><span class="exact" id="estExact"></span></p>
-            <p class="est-note">
-              <b>참고용 평균 범위이며, 정확한 견적은 기종·오염도·설치 환경에 따라 카톡으로 바로 안내해 드립니다.</b>
-            </p>
-            <div class="est-cta">
-              <a class="btn btn--kakao" href="https://open.kakao.com/o/sGYXnoxh" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4c-4.97 0-9 3.13-9 6.99 0 2.44 1.62 4.58 4.06 5.82-.19.65-.7 2.37-.8 2.73-.12.45.16.44.34.32.14-.09 2.23-1.48 3.13-2.08.72.1 1.48.16 2.27.16 4.97 0 9-3.13 9-6.99S16.97 4 12 4z"/></svg>
-                카톡으로 견적 문의
-              </a>
-              <a class="btn btn--ghost" href="tel:010-7599-6012">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-                전화 문의
-              </a>
-            </div>
-            <p class="est-extra">무료 방문 견적 · 세금계산서 발급 가능<br>경기 북부 전역 · 서울 전역 출장</p>
+          <div class="state-card">
+            <ul class="state-list" id="stateList"></ul>
           </div>
         </div>
 
@@ -789,11 +789,18 @@
       desc: '지금은 관리가 잘 된 편입니다. 다만 안쪽은 눈으로 확인이 어려우니 <b>1년 주기 예방 세척</b>으로 지금 상태를 유지하시면 좋습니다.'
     };
   }
+  /* 추정 오염 지수: 등급 경계(3점=세척 적기, 8점=즉시)와 눈금이 어긋나지 않게 구간별로 매핑 */
+  var PCT_POINTS = [[0, 14], [3, 42], [8, 74], [16, 98]];
   function pctOf(s) {
-    var p = Math.round((s / 16) * 100);
-    if (p < 18) p = 18;
-    if (p > 98) p = 98;
-    return p;
+    if (s <= 0) return 14;
+    for (var i = 1; i < PCT_POINTS.length; i++) {
+      var a = PCT_POINTS[i - 1], b = PCT_POINTS[i];
+      if (s <= b[0]) {
+        var t = (s - a[0]) / (b[0] - a[0]);
+        return Math.round(a[1] + t * (b[1] - a[1]));
+      }
+    }
+    return 98;
   }
   function won(n) { return n.toLocaleString('ko-KR'); }
 
@@ -825,7 +832,7 @@
 
     $('#estDevice').textContent = dev.name;
     $('#estRange').textContent = dev.range;
-    $('#estExact').textContent = won(dev.lo) + ' ~ ' + won(dev.hi) + '원 (부가세 별도)';
+    $('#estExact').textContent = won(dev.lo) + ' ~ ' + won(dev.hi) + '원';
 
     /* chips */
     var chips = ['<span class="chip">' + dev.short + '</span>',
@@ -836,8 +843,7 @@
     $('#resChips').innerHTML = chips.join('');
 
     /* internal state bullets */
-    var bullets = KIND_BULLETS[dev.kind].slice();
-    bullets.splice(1, 0, AGE_NOTE[state.age]);
+    var bullets = [AGE_NOTE[state.age]].concat(KIND_BULLETS[dev.kind]);
     if (state.symptoms.length) {
       // strongest symptom first
       var sorted = state.symptoms.slice().sort(function (a, b) { return SYMPTOMS[b].w - SYMPTOMS[a].w; });
